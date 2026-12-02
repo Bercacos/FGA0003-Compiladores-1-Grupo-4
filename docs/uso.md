@@ -42,7 +42,7 @@ Para executar o programa em vez de imprimir a AST e a tabela:
 printf '%s\n' 'int i = 0; while (i < 3) { print("valor", i); i++; }' | ./build/analisador --run
 ```
 
-O modo `--run` implementa variáveis escalares, expressões, atribuições, incremento/decremento, blocos, `if`/`else`, `while` e `print`. Definições e chamadas de funções estão fora do escopo; uma definição ainda pode ser reconhecida pela gramática, mas é ignorada durante a execução.
+O modo `--run` implementa variáveis escalares, expressões, atribuições, incremento/decremento, blocos, `if`/`else`, `while` e `print`. Definições e chamadas de funções, `return` e `void` estão fora do escopo.
 
 ## Testes
 

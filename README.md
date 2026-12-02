@@ -21,7 +21,7 @@ O front-end léxico-sintático reconhece declarações (`int`, `float`, `double`
 
 A AST, a tabela de símbolos, as verificações iniciais de tipos e escopos e o interpretador estão implementados. Sem opções, o binário imprime a AST e a tabela; com `--run`, executa declarações e atribuições, expressões, blocos, `if`/`else`, `while` e `print`.
 
-Declarações/definições e chamadas de funções não fazem parte do escopo funcional. A gramática ainda aceita definições de função e `return` por compatibilidade com uma etapa anterior, mas o interpretador ignora esses nós e não existe sintaxe para chamadas.
+Declarações/definições e chamadas de funções, bem como `return` e `void`, estão fora do escopo da linguagem e foram removidos da gramática e do analisador.
 
 ## Uso no WSL/Linux
 
@@ -38,7 +38,7 @@ Requisitos: `flex`, `bison`, `gcc` e `make`.
 
 ## Testes
 
-`make test` executa as suítes do parser, escopo, tabela de símbolos, análise semântica, AST e interpretação. A suíte de interpretação inclui 40 casos. Veja a cobertura e os comandos em [docs/testes.md](docs/testes.md).
+`make test` executa as suítes do parser, escopo, tabela de símbolos, análise semântica, AST e interpretação. A suíte de interpretação inclui 58 casos. Veja a cobertura e os comandos em [docs/testes.md](docs/testes.md).
 
 ## Material do professor
 

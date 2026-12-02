@@ -14,7 +14,7 @@ Na análise sintática, foram testadas declarações de variáveis, atribuiçõe
 
 ## Resultados
 
-Na rodada de 27/11/2026, `make test` compilou o projeto no WSL e concluiu todas as suítes com sucesso. A nova suíte de execução do interpretador passou em 40 de 40 casos. A execução do exemplo `examples/interpretador.c` também produziu as saídas esperadas.
+Na rodada atual no WSL, `make test` compilou o projeto e concluiu todas as suítes com sucesso. A suíte de execução do interpretador passou em 58 de 58 casos. A execução do exemplo `examples/interpretador.c` também produziu as saídas esperadas.
 
 ### Exemplos de entradas e saídas
 
@@ -39,9 +39,9 @@ Os testes da AST conferem a ordem e a hierarquia dos nós na saída do analisado
 
 ## Atualização após as novas regras sintáticas
 
-Em uma etapa anterior, a suíte adicional passou a aceitar `if`/`else` e também regras sintáticas de definição de função e `return`. Esses testes históricos continuam no repositório, mas funções não fazem parte do escopo funcional atual.
+Em uma etapa anterior, a suíte adicional passou a aceitar `if`/`else`. Após a remoção dos resquícios legados de função e `return`, os casos passaram a verificar que definições de função e `return` são rejeitados como fora do escopo.
 
-Os casos verificam `if` simples, `if-else`, `if` aninhado e rejeições relacionadas. Casos de função e `return` apenas registram o comportamento legado do parser, não uma capacidade do interpretador.
+Os casos verificam `if` simples, `if-else`, `if` aninhado e rejeições relacionadas, além da rejeição de funções e `return`.
 
 | Entrada | Resultado esperado | Saída observada |
 | --- | --- | --- |
@@ -60,18 +60,18 @@ A suíte `tests/test_ast.sh`, executada por `make test`, verifica trechos da ár
 | --- | --- |
 | `int a = 10; int b = 20; int soma = a + b * 2;` | A multiplicação aparece como filha da soma, respeitando a precedência. |
 | `int x = 1; if (x) { x = x + 2; } else { x = x - 1; }` | O `If` contém a condição e dois blocos, na ordem de `if` e `else`. |
-| `int soma(int a, int b) { return a + b; }` | Teste histórico: a AST ainda representa a regra legada, sem execução ou chamada. |
+| `int x = 1; print("x", !x);` | O `Print` contém a string literal e o operador unário `!` aplicado ao identificador `x`. |
 | `int x = 0; while (x < 3) { x = x + 1; }` | O `While` contém a condição e o bloco do corpo. |
 
 A tabela de símbolos é testada isoladamente em `tests/test_tabela.c` e junto ao analisador em `tests/test_tabela.sh`. Esses testes verificam inserção e busca de símbolos, nomes, categorias, tipos, escopos, linhas, ocultação de variáveis e rejeição de redeclarações.
 
 ## Testes de execução
 
-`tests/test_interpretador.sh` é executado por `make test`. Os 40 casos incluem 34 programas com saída esperada, quatro erros de execução e duas verificações do modo de uso.
+`tests/test_interpretador.sh` é executado por `make test`. Os 58 casos incluem 47 programas com saída esperada, sete erros de execução e quatro verificações do modo de uso e execução de arquivo.
 
-- Os casos de sucesso comparam a saída padrão e exigem código de saída zero. Cobrem aritmética, conversões entre tipos numéricos, caracteres, strings, comparações, curto-circuito, incremento e decremento, `if`/`else`, `while`, escopo de blocos e `print` com vários argumentos.
-- Os casos de erro exigem código de saída diferente de zero e conferem o diagnóstico de divisão por zero, resto de divisão por zero e leitura ou incremento de variável sem valor.
-- Os dois casos restantes verificam o modo padrão de análise e se um erro semântico impede a execução mesmo quando há um `print` antes do erro.
+- Os casos de sucesso comparam a saída padrão e exigem código de saída zero. Cobrem aritmética, conversões entre tipos numéricos, operadores unários (`+`, `-`, `!`), caracteres, strings e escapes, comparações, curto-circuito, incremento e decremento (inclusive em `float`), `if`/`else`, `while` (com corpo vazio e aninhado), comandos e blocos vazios, escopo de blocos aninhados e `print` com vários argumentos.
+- Os casos de erro exigem código de saída diferente de zero e conferem o diagnóstico de divisão inteira e real por zero, resto de divisão por zero e leitura ou incremento/decremento de variável sem valor (incluindo `string`).
+- Os quatro casos restantes verificam o modo padrão de análise, o bloqueio da execução diante de erros semânticos ou sintáticos (mesmo quando há um `print` antes do erro) e a execução direta de `examples/interpretador.c`.
 
 Para rodar apenas essa suíte:
 
