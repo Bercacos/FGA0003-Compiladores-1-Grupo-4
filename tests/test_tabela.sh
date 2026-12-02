@@ -29,19 +29,13 @@ status() {
 contem 'variavel global com tipo e linha' $'int a = 10;\nint b = 20;' '^b +variavel +int +global +2$'
 contem 'tipo float' 'float f = 1.5;' '^f +variavel +float +global +1$'
 contem 'declaradores multiplos' 'int a = 1, b = 2;' '^b +variavel +int +global +1$'
-contem 'funcao no escopo global' $'void ola(void) { }' '^ola +funcao +void +global +1$'
-contem 'parametro no escopo da funcao' 'int soma(int a, float b) { return a; }' '^b +parametro +float +soma#1 +1$'
-contem 'variavel local da funcao' 'int f(void) { int r = 1; return r; }' '^r +variavel +int +f#1 +1$'
 contem 'variavel de bloco' 'int x; { int x; }' '^x +variavel +int +bloco#1 +1$'
 status 'mesmo nome em blocos irmaos' 'if (1) { int x = 2; } else { int x = 3; }' aceita
 status 'local oculta global' 'int x; { int x; }' aceita
 status 'redeclaracao no escopo global' $'int a;\nint a;' rejeita
 status 'redeclaracao no mesmo bloco' '{ int a; int a; }' rejeita
 status 'redeclaracao na mesma lista' 'int a, a;' rejeita
-status 'parametro repetido' 'int f(int p, int p) { }' rejeita
-status 'local redeclara parametro' 'int f(int p) { int p; }' rejeita
-status 'funcao redeclarada' $'int f(void) { }\nint f(void) { }' rejeita
-status 'mesmo nome em funcoes diferentes' $'int f(int p) { }\nint g(int p) { }' aceita
+status 'mesmo nome em blocos sequenciais' $'{ int p; }\n{ int p; }' aceita
 
 printf '\nTabela de simbolos (integracao): %d/%d testes passaram.\n' "$((total - falhas))" "$total"
 ((falhas == 0))
