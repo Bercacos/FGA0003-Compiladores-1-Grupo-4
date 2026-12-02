@@ -1108,7 +1108,7 @@
 <p>Na análise léxica, foram verificados identificadores, palavras reservadas, números, strings, caracteres, operadores, comentários e caracteres não reconhecidos. Também foram observadas as mensagens de erro e a indicação da linha em que o erro ocorre.</p>
 <p>Na análise sintática, foram testadas declarações de variáveis, atribuições, expressões aritméticas e comparações, uso de parênteses, múltiplos declaradores, incremento e decremento e blocos delimitados por chaves. Para cada grupo de construções, foram usadas entradas válidas e inválidas.</p>
 <h2 id="resultados">Resultados<a class="headerlink" href="#resultados" title="Permanent link">&para;</a></h2>
-<p>Na rodada de 27/11/2026, <code>make test</code> compilou o projeto no WSL e concluiu todas as suítes com sucesso. A nova suíte de execução do interpretador passou em 40 de 40 casos. A execução do exemplo <code>examples/interpretador.c</code> também produziu as saídas esperadas.</p>
+<p>Na rodada atual no WSL, <code>make test</code> compilou o projeto e concluiu todas as suítes com sucesso. A suíte de execução do interpretador passou em 58 de 58 casos. A execução do exemplo <code>examples/interpretador.c</code> também produziu as saídas esperadas.</p>
 <h3 id="exemplos-de-entradas-e-saidas">Exemplos de entradas e saídas<a class="headerlink" href="#exemplos-de-entradas-e-saidas" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -1175,8 +1175,8 @@
 <p>Os testes automatizados e manuais verificam o reconhecimento léxico, a sintaxe, a estrutura da AST impressa e a tabela de símbolos. Na tabela, foram conferidos nomes, categorias, tipos, escopos e linhas, além da busca de identificadores, ocultação de variáveis e rejeição de redeclarações.</p>
 <p>Os testes da AST conferem a ordem e a hierarquia dos nós na saída do analisador. A suíte do interpretador usa programas curtos para verificar comportamentos específicos de execução.</p>
 <h2 id="atualizacao-apos-as-novas-regras-sintaticas">Atualização após as novas regras sintáticas<a class="headerlink" href="#atualizacao-apos-as-novas-regras-sintaticas" title="Permanent link">&para;</a></h2>
-<p>Em uma etapa anterior, a suíte adicional passou a aceitar <code>if</code>/<code>else</code> e também regras sintáticas de definição de função e <code>return</code>. Esses testes históricos continuam no repositório, mas funções não fazem parte do escopo funcional atual.</p>
-<p>Os casos verificam <code>if</code> simples, <code>if-else</code>, <code>if</code> aninhado e rejeições relacionadas. Casos de função e <code>return</code> apenas registram o comportamento legado do parser, não uma capacidade do interpretador.</p>
+<p>Em uma etapa anterior, a suíte adicional passou a aceitar <code>if</code>/<code>else</code>. Após a remoção dos resquícios legados de função e <code>return</code>, os casos passaram a verificar que definições de função e <code>return</code> são rejeitados como fora do escopo.</p>
+<p>Os casos verificam <code>if</code> simples, <code>if-else</code>, <code>if</code> aninhado e rejeições relacionadas, além da rejeição de funções e <code>return</code>.</p>
 <table>
 <thead>
 <tr>
@@ -1219,8 +1219,8 @@
 <td>O <code>If</code> contém a condição e dois blocos, na ordem de <code>if</code> e <code>else</code>.</td>
 </tr>
 <tr>
-<td><code>int soma(int a, int b) { return a + b; }</code></td>
-<td>Teste histórico: a AST ainda representa a regra legada, sem execução ou chamada.</td>
+<td><code>int x = 1; print("x", !x);</code></td>
+<td>O <code>Print</code> contém a string literal e o operador unário <code>!</code> aplicado ao identificador <code>x</code>.</td>
 </tr>
 <tr>
 <td><code>int x = 0; while (x &lt; 3) { x = x + 1; }</code></td>
@@ -1230,11 +1230,11 @@
 </table>
 <p>A tabela de símbolos é testada isoladamente em <code>tests/test_tabela.c</code> e junto ao analisador em <code>tests/test_tabela.sh</code>. Esses testes verificam inserção e busca de símbolos, nomes, categorias, tipos, escopos, linhas, ocultação de variáveis e rejeição de redeclarações.</p>
 <h2 id="testes-de-execucao">Testes de execução<a class="headerlink" href="#testes-de-execucao" title="Permanent link">&para;</a></h2>
-<p><code>tests/test_interpretador.sh</code> é executado por <code>make test</code>. Os 40 casos incluem 34 programas com saída esperada, quatro erros de execução e duas verificações do modo de uso.</p>
+<p><code>tests/test_interpretador.sh</code> é executado por <code>make test</code>. Os 58 casos incluem 47 programas com saída esperada, sete erros de execução e quatro verificações do modo de uso e execução de arquivo.</p>
 <ul>
-<li>Os casos de sucesso comparam a saída padrão e exigem código de saída zero. Cobrem aritmética, conversões entre tipos numéricos, caracteres, strings, comparações, curto-circuito, incremento e decremento, <code>if</code>/<code>else</code>, <code>while</code>, escopo de blocos e <code>print</code> com vários argumentos.</li>
-<li>Os casos de erro exigem código de saída diferente de zero e conferem o diagnóstico de divisão por zero, resto de divisão por zero e leitura ou incremento de variável sem valor.</li>
-<li>Os dois casos restantes verificam o modo padrão de análise e se um erro semântico impede a execução mesmo quando há um <code>print</code> antes do erro.</li>
+<li>Os casos de sucesso comparam a saída padrão e exigem código de saída zero. Cobrem aritmética, conversões entre tipos numéricos, operadores unários (<code>+</code>, <code>-</code>, <code>!</code>), caracteres, strings e escapes, comparações, curto-circuito, incremento e decremento (inclusive em <code>float</code>), <code>if</code>/<code>else</code>, <code>while</code> (com corpo vazio e aninhado), comandos e blocos vazios, escopo de blocos aninhados e <code>print</code> com vários argumentos.</li>
+<li>Os casos de erro exigem código de saída diferente de zero e conferem o diagnóstico de divisão inteira e real por zero, resto de divisão por zero e leitura ou incremento/decremento de variável sem valor (incluindo <code>string</code>).</li>
+<li>Os quatro casos restantes verificam o modo padrão de análise, o bloqueio da execução diante de erros semânticos ou sintáticos (mesmo quando há um <code>print</code> antes do erro) e a execução direta de <code>examples/interpretador.c</code>.</li>
 </ul>
 <p>Para rodar apenas essa suíte:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>make

@@ -1074,8 +1074,8 @@
 <p><strong>Problema.</strong> A mensagem “Analise sintatica concluida com sucesso” podia ser confundida com a execução do programa recebido.</p>
 <p><strong>Solução.</strong> Os modos foram separados: sem opção, o programa constrói e imprime a AST e a tabela; com <code>--run</code>, executa os nós suportados.</p>
 <h2 id="8-funcoes-fora-do-escopo">8. Funções fora do escopo<a class="headerlink" href="#8-funcoes-fora-do-escopo" title="Permanent link">&para;</a></h2>
-<p><strong>Problema.</strong> O parser conserva regras e testes antigos para definição de funções, embora não haja chamadas e o interpretador ignore esses nós.</p>
-<p><strong>Solução.</strong> A documentação não apresenta funções como recurso implementado. As regras remanescentes são descritas explicitamente como legado sintático; o exemplo integrado executável usa comandos globais.</p>
+<p><strong>Problema.</strong> O parser, a AST, a tabela de símbolos e os testes ainda conservavam regras e resquícios antigos para definição de funções, parâmetros, <code>return</code> e <code>void</code>, embora funções não fizessem parte do escopo do interpretador.</p>
+<p><strong>Solução.</strong> Os resquícios legados de funções, <code>return</code> e <code>void</code> foram removidos do léxico, do parser, da AST, da tabela de símbolos, do interpretador e das suítes de teste (que agora rejeitam definições de função e <code>return</code>), mantendo o exemplo integrado executável com comandos globais.</p>
 
 
 

@@ -961,7 +961,7 @@
 <h1 id="analise-lexica">Análise léxica<a class="headerlink" href="#analise-lexica" title="Permanent link">&para;</a></h1>
 <p>O scanner está em <code>src/analisador-lexico/scanner.l</code>, usa Flex e devolve os tokens declarados pelo Bison em <code>parser.tab.h</code>.</p>
 <h2 id="palavras-reservadas">Palavras reservadas<a class="headerlink" href="#palavras-reservadas" title="Permanent link">&para;</a></h2>
-<p><code>if</code>, <code>else</code>, <code>while</code>, <code>print</code>, <code>return</code>, <code>int</code>, <code>float</code>, <code>double</code>, <code>char</code>, <code>string</code>, <code>void</code>. O token <code>for</code> continua reservado no léxico, mas a estrutura está fora do escopo do parser.</p>
+<p><code>if</code>, <code>else</code>, <code>while</code>, <code>print</code>, <code>int</code>, <code>float</code>, <code>double</code>, <code>char</code>, <code>string</code>. O token <code>for</code> continua reservado no léxico, mas a estrutura está fora do escopo do parser.</p>
 <p><code>var</code> na lista de requisitos é tratado como referência a variáveis: a linguagem usa declarações como <code>int x = 1;</code>, sem inferência de tipos por uma palavra-chave <code>var</code>.</p>
 <h2 id="identificadores-e-literais">Identificadores e literais<a class="headerlink" href="#identificadores-e-literais" title="Permanent link">&para;</a></h2>
 <table>
