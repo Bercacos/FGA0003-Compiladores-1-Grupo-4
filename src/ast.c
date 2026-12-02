@@ -6,8 +6,8 @@
 static const char *nomes[] = {
     [N_PROGRAMA] = "Programa", [N_BLOCO] = "Bloco", [N_DECL] = "Decl",
     [N_DECLARADOR] = "Declarador", [N_TIPO] = "Tipo", [N_ATRIB] = "Atrib",
-    [N_EXPR_STMT] = "ExprStmt", [N_IF] = "If", [N_WHILE] = "While", [N_PRINT] = "Print", [N_RETURN] = "Return",
-    [N_FUNCAO] = "Funcao", [N_PARAM] = "Param", [N_BINOP] = "BinOp",
+    [N_EXPR_STMT] = "ExprStmt", [N_IF] = "If", [N_WHILE] = "While", [N_PRINT] = "Print",
+    [N_BINOP] = "BinOp",
     [N_UNOP] = "UnOp", [N_PREINC] = "PreInc", [N_POSINC] = "PosInc",
     [N_NUM] = "Num", [N_CHAR] = "Char", [N_STRING] = "String", [N_ID] = "Id",
 };
@@ -15,13 +15,13 @@ static const char *nomes[] = {
 static const char *nomes_tipo[] = {
     [TIPO_DESCONHECIDO] = "?", [TIPO_INT] = "int", [TIPO_FLOAT] = "float",
     [TIPO_DOUBLE] = "double", [TIPO_CHAR] = "char", [TIPO_STRING] = "string",
-    [TIPO_VOID] = "void", [TIPO_ERRO] = "erro",
+    [TIPO_ERRO] = "erro",
 };
 
 const char *tipo_nome(Tipo tipo) { return nomes_tipo[tipo]; }
 
 static Tipo tipo_de_nome(const char *nome) {
-    for (Tipo t = TIPO_INT; t <= TIPO_VOID; t++)
+    for (Tipo t = TIPO_INT; t <= TIPO_STRING; t++)
         if (strcmp(nome, nomes_tipo[t]) == 0) return t;
     return TIPO_DESCONHECIDO;
 }

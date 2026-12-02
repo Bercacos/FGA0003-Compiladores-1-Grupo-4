@@ -16,7 +16,6 @@ typedef enum {
     TIPO_DOUBLE,
     TIPO_CHAR,
     TIPO_STRING,
-    TIPO_VOID,
     TIPO_ERRO
 } Tipo;
 
@@ -27,7 +26,6 @@ static inline const char *tipo_para_texto(Tipo tipo) {
         case TIPO_DOUBLE: return "double";
         case TIPO_CHAR:   return "char";
         case TIPO_STRING: return "string";
-        case TIPO_VOID:   return "void";
         case TIPO_DESCONHECIDO: return "?";
         case TIPO_ERRO:   return "erro";
     }

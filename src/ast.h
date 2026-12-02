@@ -5,7 +5,7 @@
 
 typedef enum {
     N_PROGRAMA, N_BLOCO, N_DECL, N_DECLARADOR, N_TIPO, N_ATRIB, N_EXPR_STMT,
-    N_IF, N_WHILE, N_PRINT, N_RETURN, N_FUNCAO, N_PARAM,
+    N_IF, N_WHILE, N_PRINT,
     N_BINOP, N_UNOP, N_PREINC, N_POSINC,
     N_NUM, N_CHAR, N_STRING, N_ID
 } TipoNo;
@@ -21,15 +21,12 @@ typedef enum {
  *  N_BLOCO        -         lista de cmds   -              -
  *  N_DECL         -         N_TIPO          lista de N_DECLARADOR (via prox) -
  *  N_DECLARADOR   nome      inicializador   -              -   (NULL se sem "=")
- *  N_TIPO         tipo      -               -              -   ("int", "void"...)
+ *  N_TIPO         tipo      -               -              -   ("int", "float"...)
  *  N_ATRIB        nome      expressao       -              -
  *  N_EXPR_STMT    -         expressao       -              -
  *  N_IF           -         condicao        then           else (NULL se ausente)
  *  N_WHILE        -         condicao        corpo          -
  *  N_PRINT        -         lista de expr (via prox)       -              -
- *  N_RETURN       -         expressao/NULL  -              -
- *  N_FUNCAO       nome      N_TIPO retorno  lista N_PARAM  N_BLOCO corpo
- *  N_PARAM        nome      N_TIPO          -              -
  *  N_BINOP        operador  esquerda        direita        -
  *  N_UNOP         operador  operando        -              -
  *  N_PREINC       "++"/"--" N_ID            -              -
@@ -39,7 +36,7 @@ typedef enum {
  *  N_STRING       literal (com aspas, como no fonte)
  *  N_ID           nome      -               -              -
  *
- * Listas (comandos, declaradores, parametros, argumentos de print) sao a
+ * Listas (comandos, declaradores, argumentos de print) sao a
  * cadeia "prox" a partir do primeiro elemento; um filho que aponta para lista
  * deve ser percorrido com "for (n = filho; n; n = n->prox)".
  */

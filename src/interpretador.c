@@ -361,11 +361,6 @@ static int executar_comando(const No *comando, Ambiente *ambiente) {
             return 0;
         }
 
-        case N_FUNCAO:
-            /* Funcoes ficaram fora do escopo: a definicao e verificada pela
-             * semantica, mas nao ha chamada de funcao na linguagem. */
-            return 0;
-
         case N_PRINT: {
             if (comando->filho[0] == NULL) return 1;
 

@@ -18,9 +18,7 @@
 #define ESCOPO_GLOBAL 0
 
 typedef enum {
-    CAT_VARIAVEL,
-    CAT_FUNCAO,
-    CAT_PARAMETRO
+    CAT_VARIAVEL
 } Categoria;
 
 typedef enum {
