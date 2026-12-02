@@ -44,30 +44,23 @@ else
     exit 1
 fi
 
-codigo_funcao='int soma(int a, int b) { return a + b; }'
-saida_funcao=$(printf '%s\n' "$codigo_funcao" | "$analisador" 2>&1)
-status_funcao=$?
+codigo_print='int x = 1; print("x", !x);'
+saida_print=$(printf '%s\n' "$codigo_print" | "$analisador" 2>&1)
+status_print=$?
 
-esperado_funcao=$(cat <<'AST'
-  Funcao soma  (linha 1)
-    Tipo int  (linha 1)
-    Param a  (linha 1)
-      Tipo int  (linha 1)
-    Param b  (linha 1)
-      Tipo int  (linha 1)
-    Bloco  (linha 1)
-      Return  (linha 1)
-        BinOp + : int  (linha 1)
-          Id a : int  (linha 1)
-          Id b : int  (linha 1)
+esperado_print=$(cat <<'AST'
+  Print  (linha 1)
+    String "x" : string  (linha 1)
+    UnOp ! : int  (linha 1)
+      Id x : int  (linha 1)
 AST
 )
 
-if (( status_funcao == 0 )) && [[ "$saida_funcao" == *"$esperado_funcao"* ]]; then
-    echo "OK  AST representa funcao, parametros e return"
+if (( status_print == 0 )) && [[ "$saida_print" == *"$esperado_print"* ]]; then
+    echo "OK  AST representa print, string e operador unario"
 else
-    echo "FALHOU  AST de funcao"
-    printf '%s\n' "$saida_funcao"
+    echo "FALHOU  AST de print"
+    printf '%s\n' "$saida_print"
     exit 1
 fi
 

@@ -14,7 +14,7 @@ C foi escolhida por ser familiar ao curso e por ter material de apoio abundante 
 - expressões, atribuições e blocos
 - `if`/`else`, `while` e `print`
 
-Fora do escopo atual: declarações/definições e chamadas de funções, `return`, ponteiros, estruturas, arrays, `for`, `do/while`, `switch` e biblioteca padrão. O parser conserva regras antigas para definição e retorno, mas o interpretador não as executa e não há chamadas de função.
+Fora do escopo atual: declarações/definições e chamadas de funções, `return`, `void`, ponteiros, estruturas, arrays, `for`, `do/while`, `switch` e biblioteca padrão.
 
 ## 3. Ferramentas: Flex + Bison + C + Make
 

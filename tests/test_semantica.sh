@@ -38,9 +38,8 @@ ast() {
 aceita 'declaracao e atribuicao' $'int a;\na = 3 + 5;'
 aceita 'atribuicao direta' $'int b;\nb = 42;'
 aceita 'int recebe char e float recebe int' $'char c = 65; float f = 1; int i = \'a\';'
-aceita 'parametro usado no corpo' 'int f(int p) { return p + 1; }'
-aceita 'variavel global usada em funcao' $'int g;\nvoid f(void) { g = 2; }'
-aceita 'local oculta global com outro tipo' $'int x;\nvoid f(void) { string x; x = "a"; }'
+aceita 'variavel global usada em bloco' $'int g;\n{ g = 2; }'
+aceita 'local oculta global com outro tipo' $'int x;\n{ string x; x = "a"; }'
 aceita 'comparacao de strings' $'string s = "a"; int r = s == s;'
 aceita 'incremento em variavel' 'int i; i++; --i;'
 
@@ -50,8 +49,7 @@ erro 'uso em expressao' 'int a; a = b + 1;' "identificador 'b' nao declarado"
 erro 'uso em inicializacao' 'int a = z;' "identificador 'z' nao declarado"
 erro 'incremento de nao declarada' '++k;' "identificador 'k' nao declarado"
 erro 'variavel de bloco fora do bloco' $'{ int t; }\nt = 1;' "identificador 't' nao declarado"
-erro 'variavel de outra funcao' $'void f(void) { int a; }\nvoid g(void) { a = 1; }' "identificador 'a' nao declarado"
-erro 'uso de funcao como variavel' $'void f(void) { }\nint x = f;' "'f' e uma funcao"
+erro 'variavel de bloco irmao' $'{ int a; }\n{ a = 1; }' "identificador 'a' nao declarado"
 
 # --- redeclaracao (erro_redeclaracao)
 erro 'redeclaracao' $'int a;\nint a;' "'a' ja declarado"

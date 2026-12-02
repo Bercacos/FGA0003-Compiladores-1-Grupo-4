@@ -38,7 +38,7 @@ int main(void) {
 
     int irmao = tabela_entrar_escopo("g");
     CHECA(irmao == 3, "novo escopo recebe novo id");
-    CHECA(tabela_inserir("x", CAT_PARAMETRO, TIPO_CHAR, irmao, 9) == TABELA_OK, "escopos irmaos sao independentes");
+    CHECA(tabela_inserir("x", CAT_VARIAVEL, TIPO_CHAR, irmao, 9) == TABELA_OK, "escopos irmaos sao independentes");
     CHECA(tabela_buscar("x", irmao)->tipo == TIPO_CHAR, "irmao ve o proprio x");
     tabela_sair_escopo();
 

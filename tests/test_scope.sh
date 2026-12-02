@@ -42,7 +42,7 @@ testar aceita 'print com varios argumentos' 'int x, y; print("valor", x, '\''a'\
 testar aceita 'print em if e else' 'int x, y; if (x) print(x); else print("zero");'
 testar aceita 'print em while' 'int x, y; while (x) { print(x); x--; }'
 testar aceita 'print preserva identificadores com prefixo' 'int print_total = 1; print(print_total);'
-testar aceita 'programa integrado' 'int main(void) { int i = 0; while (i < 3) { if (i != 1 && !0) print("i", i); else print("pulado"); i++; } return 0; }'
+testar aceita 'programa integrado' 'int i = 0; while (i < 3) { if (i != 1 && !0) print("i", i); else print("pulado"); i++; }'
 testar aceita 'comentarios entre tokens' 'int x, y; while /* condicao */ (x) { print(/* valor */ x); --x; }'
 testar aceita 'comentario fechado apos programa' 'print(1); /* fim */'
 
@@ -70,6 +70,7 @@ testar rejeita 'string com quebra de linha' $'print("ola\nmundo");'
 testar rejeita 'comentario aberto em programa vazio' '/* sem fim'
 testar rejeita 'comentario aberto apos programa valido' 'print(1); /* sem fim'
 testar rejeita 'for fora do escopo' 'for (;;) {}'
+testar rejeita 'funcao fora do escopo' 'int f(int a) { return a; }'
 
 printf '\nResultado do escopo: %d/%d testes passaram.\n' "$((total - falhas))" "$total"
 ((falhas == 0))

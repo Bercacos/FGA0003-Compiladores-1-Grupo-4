@@ -42,9 +42,6 @@ testar aceita 'strings e caracteres' 'string s = "ola"; char c = '\''a'\'';'
 testar aceita 'if simples' 'if (1) { int x = 2; }'
 testar aceita 'if com else' 'if (1) { int x = 2; } else { int x = 3; }'
 testar aceita 'if aninhado' 'if (1) if (0) { int x = 2; } else { int x = 3; }'
-testar aceita 'funcao com parametros' 'int soma(int a, int b) { return a + b; }'
-testar aceita 'funcao sem parametros' 'int zero() { return 0; }'
-testar aceita 'funcao com void' 'void terminar(void) { return; }'
 
 testar rejeita 'falta ponto e virgula' 'int x = 1'
 testar rejeita 'inicializador ausente' 'int x = ;'
@@ -57,9 +54,9 @@ testar rejeita 'numero malformado' 'float x = 1.2.3;'
 testar rejeita 'string nao fechada' 'string s = "ola;'
 testar rejeita 'if sem condicao' 'if () { int x = 1; }'
 testar rejeita 'else sem if' 'else { int x = 3; }'
-testar rejeita 'parametro sem tipo' 'int soma(a) { return a; }'
-testar rejeita 'virgula final nos parametros' 'int soma(int a,) { return a; }'
-testar rejeita 'return sem ponto e virgula' 'int soma(int a) { return a }'
+testar rejeita 'funcao fora do escopo' 'int soma(int a, int b) { return a + b; }'
+testar rejeita 'funcao void fora do escopo' 'void terminar(void) { return; }'
+testar rejeita 'return fora do escopo' 'return 0;'
 
 printf '\nResultado: %s/%s testes passaram.\n' "$((total - falhas))" "$total"
 if ((falhas > 0)); then

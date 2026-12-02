@@ -24,7 +24,7 @@ A documentação abaixo segue os requisitos do professor ([Trabalho de Compilado
 | Análise semântica | Verificações iniciais implementadas e testadas | Tabela de símbolos, escopos, declarações e compatibilidade básica de tipos |
 | Interpretação | Implementada | Execução opcional com `--run`: variáveis, expressões, blocos, desvios, laços e saída |
 
-Nesta versão, `build/analisador` analisa o código-fonte e imprime a AST e a tabela de símbolos. `build/analisador --run` executa o subconjunto implementado. Funções não integram o escopo de execução; definições e `return` ainda são aceitos pelo parser apenas como legado, sem chamadas ou execução.
+Nesta versão, `build/analisador` analisa o código-fonte e imprime a AST e a tabela de símbolos. `build/analisador --run` executa o subconjunto implementado. Funções, `return` e `void` não integram o escopo da linguagem.
 
 ## Equipe
 

@@ -11,7 +11,7 @@
 
 typedef struct {
     int pai;        /* id do escopo pai; -1 para o global */
-    char *rotulo;   /* nome para exibicao: "global", nome da funcao, "bloco" */
+    char *rotulo;   /* nome para exibicao: "global" ou "bloco" */
 } Escopo;
 
 static Simbolo *inicio = NULL;
@@ -125,8 +125,6 @@ TabelaStatus tabela_inserir(const char *nome, Categoria categoria, Tipo tipo,
 const char *tabela_categoria_para_texto(Categoria categoria) {
     switch (categoria) {
         case CAT_VARIAVEL:  return "variavel";
-        case CAT_FUNCAO:    return "funcao";
-        case CAT_PARAMETRO: return "parametro";
     }
     return "?";
 }

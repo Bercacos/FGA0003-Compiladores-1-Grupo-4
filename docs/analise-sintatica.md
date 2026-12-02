@@ -49,4 +49,4 @@ Este código é reconhecido e pode ser executado com `./build/analisador --run`.
 
 A suíte de escopo inclui casos válidos e inválidos para `while`, `print`, operadores lógicos e integração com as demais construções. Ela é executada por `make test`, junto com as outras [suítes do projeto](testes.md).
 
-Fora do escopo atual estão declarações/definições e chamadas de funções, `return`, `for`, `do/while`, `switch`, ponteiros, arrays, structs e biblioteca padrão. O parser ainda contém produções legadas para definições de função e `return`, mas elas não representam suporte funcional: não há chamadas e o interpretador ignora definições.
+Fora do escopo atual estão declarações/definições e chamadas de funções, `return`, `void`, `for`, `do/while`, `switch`, ponteiros, arrays, structs e biblioteca padrão.

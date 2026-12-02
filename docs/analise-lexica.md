@@ -4,7 +4,7 @@ O scanner está em `src/analisador-lexico/scanner.l`, usa Flex e devolve os toke
 
 ## Palavras reservadas
 
-`if`, `else`, `while`, `print`, `return`, `int`, `float`, `double`, `char`, `string`, `void`. O token `for` continua reservado no léxico, mas a estrutura está fora do escopo do parser.
+`if`, `else`, `while`, `print`, `int`, `float`, `double`, `char`, `string`. O token `for` continua reservado no léxico, mas a estrutura está fora do escopo do parser.
 
 `var` na lista de requisitos é tratado como referência a variáveis: a linguagem usa declarações como `int x = 1;`, sem inferência de tipos por uma palavra-chave `var`.
 

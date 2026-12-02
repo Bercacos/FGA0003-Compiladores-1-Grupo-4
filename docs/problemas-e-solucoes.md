@@ -53,6 +53,6 @@ e a produção do `if` sem `else` marcada com `%prec THEN`, fazendo o `else` ass
 
 ## 8. Funções fora do escopo
 
-**Problema.** O parser conserva regras e testes antigos para definição de funções, embora não haja chamadas e o interpretador ignore esses nós.
+**Problema.** O parser, a AST, a tabela de símbolos e os testes ainda conservavam regras e resquícios antigos para definição de funções, parâmetros, `return` e `void`, embora funções não fizessem parte do escopo do interpretador.
 
-**Solução.** A documentação não apresenta funções como recurso implementado. As regras remanescentes são descritas explicitamente como legado sintático; o exemplo integrado executável usa comandos globais.
+**Solução.** Os resquícios legados de funções, `return` e `void` foram removidos do léxico, do parser, da AST, da tabela de símbolos, do interpretador e das suítes de teste (que agora rejeitam definições de função e `return`), mantendo o exemplo integrado executável com comandos globais.

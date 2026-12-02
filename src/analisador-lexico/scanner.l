@@ -29,7 +29,6 @@ if          { return KW_IF; }
 while       { return KW_WHILE; }
 for         { return KW_FOR; }
 else        { return KW_ELSE; }
-return      { return KW_RETURN; }
 print       { return KW_PRINT; }
 
 int         { return KW_INT; }
@@ -37,7 +36,6 @@ float       { return KW_FLOAT; }
 char        { return KW_CHAR; }
 string      { return KW_STRING; }
 double      { return KW_DOUBLE; }
-void        { return KW_VOID; }
 
 "("         { return LPAREN; }
 ")"         { return RPAREN; }
